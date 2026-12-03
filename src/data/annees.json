@@ -1,221 +1,317 @@
 [
   {
     "annee": 2006,
-    "titre": "test",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2007,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2008,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2009,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2010,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2011,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2012,
-    "titre": "CRISPR-Cas9 : les ciseaux génétiques programmables",
-    "description": "En 2012, Emmanuelle Charpentier et Jennifer Doudna montrent qu'on peut programmer la protéine Cas9 pour couper l'ADN à un endroit précis. L'outil ouvre la voie à de nouvelles thérapies génétiques et vaudra aux deux chercheuses le prix Nobel de chimie en 2020.",
-    "image": "",
+    "titre": "Lancement de Twitter",
+    "description": "Création de la plateforme de micro-blogging qui révolutionnera la communication instantanée et la diffusion mondiale des informations en temps réel.",
+    "image": "2006.jpeg",
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Le prix Nobel de chimie 2020 a récompensé les travaux sur CRISPR-Cas9.",
+        "texte": "Twitter a été lancé en 2006.",
         "reponse": true,
-        "explication": "Emmanuelle Charpentier et Jennifer Doudna l'ont reçu en 2020."
-      },
+        "explication": "La plateforme a vu le jour cette année-là."
+      }
+    ]
+  },
+  {
+    "annee": 2007,
+    "titre": "Sortie du premier iPhone",
+    "description": "Apple présente le premier smartphone tactile grand public, transformant durablement notre rapport au numérique, à internet et aux technologies mobiles.",
+    "image": "2007.jpeg",
+    "questions": [
       {
-        "type": "choix",
-        "texte": "Qui a reçu le prix Nobel de chimie 2020 pour CRISPR-Cas9 ?",
-        "propositions": [
-          "Marie Curie et Pierre Curie",
-          "Emmanuelle Charpentier et Jennifer Doudna",
-          "Françoise Barré-Sinoussi et Luc Montagnier"
-        ],
-        "reponse": 1,
-        "explication": "Emmanuelle Charpentier et Jennifer Doudna l'ont reçu en 2020."
-      },
+        "type": "vrai-faux",
+        "texte": "Le premier iPhone est sorti en 2007.",
+        "reponse": true,
+        "explication": "Il a été présenté par Steve Jobs cette année-là."
+      }
+    ]
+  },
+  {
+    "annee": 2008,
+    "titre": "Mise en service du Grand Collisionneur de Hadrons (LHC)",
+    "description": "Le CERN met en service le plus grand accélérateur de particules du monde sous la frontière franco-suisse, ouvrant la voie à des découvertes majeures en physique fondamentale.",
+    "image": "2008.jpeg",
+    "questions": [
       {
-        "type": "texte",
-        "texte": "En quelle année l'article fondateur sur CRISPR-Cas9 a-t-il été publié ?",
-        "reponse": [
-          "2012"
-        ],
-        "explication": "L'article fondateur date de 2012."
+        "type": "vrai-faux",
+        "texte": "Le LHC est situé au CERN.",
+        "reponse": true,
+        "explication": "Il s'agit de l'infrastructure de recherche du CERN."
+      }
+    ]
+  },
+  {
+    "annee": 2009,
+    "titre": "Découverte de l'eau sur la Lune par la sonde LCROSS",
+    "description": "La NASA confirme officiellement la présence de quantités significatives de molécules d'eau glacée au fond des cratères lunaires, relançant les perspectives d'exploration spatiale.",
+    "image": "2009.jpeg",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "De l'eau a été confirmée sur la Lune en 2009.",
+        "reponse": true,
+        "explication": "La mission LCROSS a permis cette découverte majeure."
+      }
+    ]
+  },
+  {
+    "annee": 2010,
+    "titre": "Création d'Instagram",
+    "description": "Lancement de l'application de partage de photos et de vidéos, qui transforme profondément la culture visuelle et les réseaux sociaux à l'échelle mondiale.",
+    "image": "2010.jpeg",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Instagram est né en 2010.",
+        "reponse": true,
+        "explication": "L'application a été lancée cette année-là."
+      }
+    ]
+  },
+  {
+    "annee": 2011,
+    "titre": "Déclaration de l'éradication de la rinderpest (peste bovine)",
+    "description": "L'Organisation mondiale de la santé animale annonce l'éradication totale de la peste bovine, devenant la seconde maladie animale de l'histoire à être totalement éliminée par l'homme après la variole.",
+    "image": "2011.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "La peste bovine a été totalement éradiquée.",
+        "reponse": true,
+        "explication": "C'est l'une des rares maladies de l'histoire à avoir été éradiquée."
+      }
+    ]
+  },
+  {
+    "annee": 2012,
+    "titre": "Découverte du boson de Higgs au CERN",
+    "description": "Les physiciens du CERN annoncent la découverte du boson de Higgs, une particule élémentaire fondamentale qui permet d'expliquer pourquoi les autres particules ont une masse.",
+    "image": "2012.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Le boson de Higgs a été découvert en 2012.",
+        "reponse": true,
+        "explication": "Cette découverte a validé une pierre angulaire du modèle standard de la physique."
       }
     ]
   },
   {
     "annee": 2013,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2014,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2015,
-    "titre": "L'Accord de Paris sur le climat",
-    "description": "En décembre 2015, près de 200 États adoptent à la COP21 un accord visant à limiter le réchauffement nettement sous 2 °C, en poursuivant l'objectif de 1,5 °C.",
-    "image": "",
+    "titre": "Première culture d'organes miniatures (organoïdes)",
+    "description": "Des chercheurs développent avec succès les premiers mini-organes cultivés en laboratoire à partir de cellules souches, révolutionnant la recherche médicale et les tests médicamenteux.",
+    "image": "2013.png",
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "L'Accord de Paris a été adopté en 2015.",
+        "texte": "Les organoïdes sont cultivés à partir de cellules souches.",
         "reponse": true,
-        "explication": "Il a été adopté lors de la COP21, en décembre 2015."
-      },
+        "explication": "Ils permettent de modéliser des tissus humains en laboratoire."
+      }
+    ]
+  },
+  {
+    "annee": 2014,
+    "titre": "Atterrisseur Philae sur la comète Tchouri",
+    "description": "La mission Rosetta de l'Agence spatiale européenne réussit l'exploit historique de poser un robot (Philae) à la surface d'une comète.",
+    "image": "2014.png",
+    "questions": [
       {
-        "type": "choix",
-        "texte": "Quel objectif fixe l'Accord de Paris pour le réchauffement ?",
-        "propositions": [
-          "Nettement sous 2 °C",
-          "Sous 3 °C",
-          "Sous 5 °C"
-        ],
-        "reponse": 0,
-        "explication": "Nettement sous 2 °C, en poursuivant l'objectif de 1,5 °C."
+        "type": "vrai-faux",
+        "texte": "La mission Rosetta a permis de poser un robot sur une comète.",
+        "reponse": true,
+        "explication": "C'était une première mondiale pour l'exploration spatiale."
+      }
+    ]
+  },
+  {
+    "annee": 2015,
+    "titre": "Première immunothérapie réussie contre certains cancers",
+    "description": "L'utilisation des inhibiteurs de points de contrôle immunitaire s'impose comme un traitement révolutionnaire, permettant au système immunitaire du patient de combattre lui-même les tumeurs.",
+    "image": "2015.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "L'immunothérapie aide le propre système immunitaire à combattre le cancer.",
+        "reponse": true,
+        "explication": "C'est le principe fondamental de ce traitement novateur."
       }
     ]
   },
   {
     "annee": 2016,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2017,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2018,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2019,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2020,
-    "titre": "Les vaccins à ARN messager",
-    "description": "Fin 2020, les premiers vaccins à ARN messager contre le Covid-19 sont autorisés, moins d'un an après le séquençage du virus. Une prouesse permise par des années de recherche fondamentale.",
-    "image": "",
+    "titre": "Première détection directe d'ondes gravitationnelles",
+    "description": "L'Observatoire LIGO confirme la première observation directe d'ondes gravitationnelles, confirmant une prédiction majeure de la théorie de la relativité générale d'Albert Einstein.",
+    "image": "2016.png",
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Les premiers vaccins à ARN messager contre le Covid-19 ont été autorisés fin 2020.",
+        "texte": "Les ondes gravitationnelles avaient été prédites par Albert Einstein.",
         "reponse": true,
-        "explication": "Les premières autorisations datent de décembre 2020."
+        "explication": "Leur détection en 2016 a validé sa théorie de la relativité générale."
+      }
+    ]
+  },
+  {
+    "annee": 2017,
+    "titre": "L'Afrique déclare l'élimination de la polio dans de nouvelles zones",
+    "description": "Des progrès sanitaires majeurs et des campagnes de vaccination de masse rapprochent le monde de l'éradication totale de la poliomyélite.",
+    "image": "2017.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "La vaccination joue un rôle clé dans la lutte contre la polio.",
+        "reponse": true,
+        "explication": "Les campagnes de vaccination ont permis de réduire considérablement les cas."
+      }
+    ]
+  },
+  {
+    "annee": 2018,
+    "titre": "Lancement du télescope spatial TESS pour chasser les exoplanètes",
+    "description": "La NASA déploie le satellite TESS, qui permettra de découvrir des milliers de planètes extrasolaires situées autour d'étoiles proches.",
+    "image": "2018.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "TESS est un télescope spatial de la NASA.",
+        "reponse": true,
+        "explication": "Il est dédié à la recherche d'exoplanètes."
+      }
+    ]
+  },
+  {
+    "annee": 2019,
+    "titre": "Première image d'un trou noir supermassif",
+    "description": "Le projet Event Horizon Telescope dévoile la première photo historique de l'ombre d'un trou noir, situé au centre de la galaxie M87.",
+    "image": "2019.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Cette image montre un trou noir supermassif.",
+        "reponse": true,
+        "explication": "C'est la première fois qu'un trou noir a pu être visualisé directement."
+      }
+    ]
+  },
+  {
+    "annee": 2020,
+    "titre": "Développement record des vaccins à ARNm",
+    "description": "Face à la pandémie mondiale, la technologie des vaccins à ARN messager est validée et déployée à grande échelle en un temps record, ouvrant une nouvelle ère pour la vaccinologie.",
+    "image": "2020.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Les vaccins à ARNm ont connu une percée majeure en 2020.",
+        "reponse": true,
+        "explication": "Cette technologie innovante a été déployée mondialement."
       }
     ]
   },
   {
     "annee": 2021,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2022,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2023,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2024,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2025,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
-  },
-  {
-    "annee": 2026,
-    "titre": "Le prompt qui a tout déclenché",
-    "description": "Un soir de décembre 2026, un étudiant tape une phrase au hasard dans le prompt d'une IA obscure. Vingt ans de futur s'ouvrent devant lui. C'est le point de départ de toute cette exposition.",
-    "image": "",
+    "titre": "Lancement réussi du télescope spatial James-Webb",
+    "description": "Le plus puissant télescope spatial jamais conçu est lancé avec succès, prêt à observer la formation des premières galaxies et l'atmosphère des exoplanètes.",
+    "image": "2021.png",
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Le voyage dans le futur a commencé par une phrase tapée au hasard dans une IA.",
+        "texte": "Le télescope James-Webb est le plus puissant jamais envoyé dans l'espace.",
         "reponse": true,
-        "explication": "Tout est parti d'un hasard, sans aucune préparation."
+        "explication": "Il permet d'observer l'univers lointain avec une précision inédite."
+      }
+    ]
+  },
+  {
+    "annee": 2022,
+    "titre": "Première percée majeure de la fusion nucléaire contrôlée",
+    "description": "Le laboratoire national Lawrence Livermore aux États-Unis réussit pour la première fois à produire un gain net d'énergie lors d'une réaction de fusion nucléaire par laser.",
+    "image": "2022.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "L'expérience a généré un gain net d'énergie.",
+        "reponse": true,
+        "explication": "C'est une étape historique vers une énergie propre et inépuisable."
+      }
+    ]
+  },
+  {
+    "annee": 2023,
+    "titre": "Démocratisation mondiale de l'intelligence artificielle générative",
+    "description": "Les outils d'IA générative deviennent accessibles au grand public, transformant les méthodes de travail dans l'éducation, la recherche, la programmation et la création artistique.",
+    "image": "2023.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "L'intelligence artificielle générative s'est largement démocratisée en 2023.",
+        "reponse": true,
+        "explication": "Elle a connu une adoption massive à travers le monde."
+      }
+    ]
+  },
+  {
+    "annee": 2024,
+    "titre": "Succès de la mission lunaire Chang'e 6",
+    "description": "La Chine réussit pour la première fois de l'histoire à ramener sur Terre des échantillons de roche prélevés sur la face cachée de la Lune.",
+    "image": "2024.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Chang'e 6 a exploré la face cachée de la Lune.",
+        "reponse": true,
+        "explication": "La mission a rapporté des échantillons inédits de cette zone."
+      }
+    ]
+  },
+  {
+    "annee": 2025,
+    "titre": "Déploiement massif des grands réseaux d'énergie solaire et éolienne",
+    "description": "Le solaire dépasse de nouveaux records de production mondiale, devenant l'énergie la moins chère de l'histoire dans la majorité des pays et accélérant la transition énergétique.",
+    "image": "2025.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "L'énergie solaire a connu une forte baisse de coût.",
+        "reponse": true,
+        "explication": "Elle est devenue l'une des sources d'électricité les plus économiques."
+      }
+    ]
+  },
+  {
+    "annee": 2026,
+    "titre": "Avancées majeures des traitements médicaux par thérapie génique",
+    "description": "De nouvelles thérapies géniques basées sur des techniques avancées permettent de guérir ou de ralentir drastiquement plusieurs maladies génétiques rares auparavant incurables.",
+    "image": "2026.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "La thérapie génique cible les maladies d'origine génétique.",
+        "reponse": true,
+        "explication": "Elle permet d'intervenir directement sur le matériel génétique défectueux."
       }
     ]
   },
   {
     "annee": 2027,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "Le premier grand parc éolien flottant au large de la Méditerranée",
+    "description": "Inauguration d'une immense ferme d'éoliennes flottantes capable d'alimenter un million de foyers en électricité 100 % renouvelable, ouvrant la voie à l'exploitation des vents profonds en mer.",
+    "image": "2027.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Ce parc éolien est installé en mer.",
+        "reponse": true,
+        "explication": "Il s'agit d'un parc éolien flottant en milieu marin."
+      }
+    ]
   },
   {
     "annee": 2028,
     "titre": "Le patch glycémique sans aiguille",
     "description": "Un patch cutané mesure le glucose en continu et libère l'insuline à la demande. Il met fin aux piqûres quotidiennes pour des millions de personnes diabétiques.",
-    "image": "",
+    "image": "2028.png",
     "questions": [
       {
         "type": "vrai-faux",
@@ -227,23 +323,37 @@
   },
   {
     "annee": 2029,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "Généralisation des bus urbains à hydrogène vert",
+    "description": "Toutes les grandes métropoles européennes convertissent leur flotte de transports en commun à l'hydrogène, réduisant drastiquement la pollution sonore et atmosphérique en ville.",
+    "image": "2029.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Ces bus fonctionnent grâce à l'hydrogène vert.",
+        "reponse": true,
+        "explication": "C'est la source d'énergie propre utilisée pour propulser ces véhicules."
+      }
+    ]
   },
   {
     "annee": 2030,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "La grande muraille verte d'Afrique achevée avec succès",
+    "description": "Le projet pharaonique de reboisement à travers le Sahel est complété avec 8 000 kilomètres de verdure, restaurant des millions d'hectares de terres arides et stoppant l'avancée du désert.",
+    "image": "2030.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Ce projet vise à lutter contre l'avancée du désert dans le Sahel.",
+        "reponse": true,
+        "explication": "Il permet de restaurer les terres et de reverdir la région."
+      }
+    ]
   },
   {
     "annee": 2031,
     "titre": "Les forêts-capteurs",
     "description": "Des arbres équipés de capteurs alimentés par la sève et la lumière surveillent l'humidité, la pollution et les départs de feu. Les pompiers sont alertés en quelques secondes.",
-    "image": "",
+    "image": "2031.png",
     "questions": [
       {
         "type": "vrai-faux",
@@ -255,16 +365,23 @@
   },
   {
     "annee": 2032,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "L'éducation universelle par assistant virtuel accessible partout",
+    "description": "Grâce à des mini-terminaux solaires ultra-économiques, les enfants des zones les plus reculées de la planète accèdent à un tuteur virtuel personnalisé enseignant dans toutes les langues locales.",
+    "image": "2032.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Ces terminaux fonctionnent à l'énergie solaire.",
+        "reponse": true,
+        "explication": "Ils sont conçus pour être autonomes dans les zones reculées."
+      }
+    ]
   },
   {
     "annee": 2033,
     "titre": "Le Réparateur universel, médaille d'or du concours Lépine",
     "description": "Un petit boîtier mêlant IA et impression 3D diagnostique l'objet cassé et fabrique la pièce manquante. Il remporte le concours Lépine 2033 et relance la culture de la réparation.",
-    "image": "",
+    "image": "2033.png",
     "questions": [
       {
         "type": "vrai-faux",
@@ -276,30 +393,51 @@
   },
   {
     "annee": 2034,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "Première ligne de train à sustentation magnétique transcontinentale",
+    "description": "Mise en service d'un train à grande vitesse par larmes magnétiques sous vide partiel, reliant plusieurs capitales européennes en moins de deux heures sans émissions de carbone.",
+    "image": "2034.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Ce train utilise la technologie de sustentation magnétique.",
+        "reponse": true,
+        "explication": "C'est ce qui lui permet d'atteindre de très grandes vitesses."
+      }
+    ]
   },
   {
     "annee": 2035,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "Le premier récif artificiel imprimé en 3D pour sauver les coraux",
+    "description": "Des structures poreuses en calcaire naturel sont immergées pour accueillir les larves de coraux et redynamiser la biodiversité marine dans les zones tropicales touchées par le réchauffement.",
+    "image": "2035.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Ces récifs artificiels aident à restaurer la vie marine.",
+        "reponse": true,
+        "explication": "Ils servent de support aux coraux pour recréer des écosystèmes."
+      }
+    ]
   },
   {
     "annee": 2036,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "L'élimination totale de la dracunculose (maladie du ver de Guinée)",
+    "description": "Grâce à des efforts constants d'éducation et de filtration de l'eau dans les dernières zones endémiques, l'humanité éradique officiellement cette parasitose invalidante.",
+    "image": "2036.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Cette maladie est due à un parasite transmis par l'eau.",
+        "reponse": true,
+        "explication": "La filtration de l'eau a joué un rôle clé dans son éradication."
+      }
+    ]
   },
   {
     "annee": 2037,
     "titre": "Première centrale à fusion commerciale",
     "description": "Après des décennies de recherche, une centrale à fusion fournit de l'électricité à une ville entière. Son inauguration marque un tournant pour l'énergie propre.",
-    "image": "",
+    "image": "2037.png",
     "questions": [
       {
         "type": "vrai-faux",
@@ -311,23 +449,37 @@
   },
   {
     "annee": 2038,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "Les fermes verticales urbaines autonomes",
+    "description": "Les gratte-ciels agricoles s'implantent au cœur des mégapoles, produisant des fruits et légumes frais en hydroponie avec 95 % d'eau en moins et zéro pesticide.",
+    "image": "2038.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Les fermes verticales utilisent beaucoup plus d'eau que l'agriculture classique.",
+        "reponse": false,
+        "explication": "Au contraire, elles consomment 95 % d'eau en moins grâce à l'hydroponie."
+      }
+    ]
   },
   {
     "annee": 2039,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "La vision bionique haute résolution pour les malvoyants",
+    "description": "Un implant rétinien nouvelle génération, relié sans fil aux lunettes intelligentes, permet à des milliers de personnes atteintes de cécité de retrouver une vision nette et de lire.",
+    "image": "2039.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Cet implant fonctionne avec des lunettes intelligentes sans fil.",
+        "reponse": true,
+        "explication": "C'est l'association des deux qui permet de restituer la vision."
+      }
+    ]
   },
   {
     "annee": 2040,
     "titre": "Selene-1, première base lunaire habitée en continu",
     "description": "Un équipage international vit sur la Lune toute l'année. L'eau est extraite de la glace des pôles et l'énergie vient de panneaux solaires installés sur les crêtes ensoleillées.",
-    "image": "",
+    "image": "2040.png",
     "questions": [
       {
         "type": "vrai-faux",
@@ -348,23 +500,37 @@
   },
   {
     "annee": 2041,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "Le vêtement intelligent purificateur d'air",
+    "description": "Des textiles urbains innovants, tissés à partir de fibres photocatalytiques, neutralisent les particules fines et les gaz polluants au contact de la lumière du soleil.",
+    "image": "2041.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Ces vêtements utilisent la lumière du soleil pour nettoyer l'air.",
+        "reponse": true,
+        "explication": "C'est l'action des fibres photocatalytiques activées par le soleil."
+      }
+    ]
   },
   {
     "annee": 2042,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "L'internet quantique mondial sécurisé",
+    "description": "Mise en place d'un réseau mondial de communication par cryptographie quantique, rendant toute cyberattaque ou piratage informatique mathématiquement impossible.",
+    "image": "2042.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "L'internet quantique rend les cyberattaques impossibles.",
+        "reponse": true,
+        "explication": "Grâce à la cryptographie quantique, le réseau est totalement sécurisé."
+      }
+    ]
   },
   {
     "annee": 2043,
     "titre": "Les villes-éponges",
     "description": "Toits végétaux, sols perméables et bassins cachés absorbent les pluies violentes. Les inondations urbaines deviennent rares et l'eau stockée sert à rafraîchir les rues l'été.",
-    "image": "",
+    "image": "2043.png",
     "questions": [
       {
         "type": "vrai-faux",
@@ -376,16 +542,23 @@
   },
   {
     "annee": 2044,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "La restauration complète de la couche d'ozone confirmée",
+    "description": "L'ONU annonce officiellement que la couche d'ozone a retrouvé son niveau de 1980 sur l'ensemble du globe, confirmant le succès historique des accords environnementaux mondiaux.",
+    "image": "2044.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "La couche d'ozone a retrouvé son état d'avant 1980.",
+        "reponse": true,
+        "explication": "C'est la conclusion officielle de l'ONU."
+      }
+    ]
   },
   {
     "annee": 2045,
     "titre": "L'enzyme mangeuse de plastique, trouvée par hasard",
     "description": "Dans un laboratoire étudiant, une boîte de culture oubliée tout un week-end révèle une enzyme capable de digérer le plastique en quelques jours. Elle change la gestion des déchets.",
-    "image": "",
+    "image": "2045.png",
     "questions": [
       {
         "type": "vrai-faux",
@@ -397,9 +570,16 @@
   },
   {
     "annee": 2046,
-    "titre": "",
-    "description": "",
-    "image": "",
-    "questions": []
+    "titre": "Le premier grand accord mondial pour la protection des océans profonds",
+    "description": "Ratification universelle d'un traité interdisant l'exploitation minière des grands fonds marins et créant de gigantesques sanctuaires protégés pour la faune abyssale.",
+    "image": "2046.png",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Ce traité protège les grands fonds marins de l'exploitation minière.",
+        "reponse": true,
+        "explication": "Il interdit cette activité pour préserver la faune abyssale."
+      }
+    ]
   }
 ]

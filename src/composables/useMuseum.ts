@@ -7,6 +7,8 @@ import { MAX_YEAR, MIN_YEAR, PRESENT_YEAR } from '../data'
 const FADE_START = 2039
 
 const selectedYear = ref(PRESENT_YEAR)
+/** true quand le panneau de détail de l'année est ouvert */
+const detailsOpen = ref(false)
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
@@ -20,9 +22,21 @@ export function useMuseum() {
     selectedYear.value = clamp(year, MIN_YEAR, MAX_YEAR)
   }
 
+  /** Année suivante / précédente, en boucle : après 2046 on revient à 2006 */
   function stepYear(delta: number) {
-    selectYear(selectedYear.value + delta)
+    const count = MAX_YEAR - MIN_YEAR + 1
+    selectedYear.value = MIN_YEAR + ((((selectedYear.value - MIN_YEAR + delta) % count) + count) % count)
   }
 
-  return { selectedYear, selectYear, stepYear }
+  /** Clic sur une année : on la sélectionne et on ouvre son détail */
+  function openYear(year: number) {
+    selectYear(year)
+    detailsOpen.value = true
+  }
+
+  function closeDetails() {
+    detailsOpen.value = false
+  }
+
+  return { selectedYear, detailsOpen, selectYear, stepYear, openYear, closeDetails }
 }

@@ -3,7 +3,7 @@ export class Annee {
   annee: number
   titre: string
   description: string
-  /** Chemin d'image (ex. /img/2037.webp), vide si pas encore d'image */
+  /** URL de l'image (dans le JSON : nom du fichier de src/assets/images, ex. "2037.png") */
   image: string
   /**
    * Questions de l'année, de trois types :

@@ -3,7 +3,7 @@ import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { years, yearsWithContent } from '../data'
 import { useMuseum } from '../composables/useMuseum'
 
-const { selectedYear, selectYear } = useMuseum()
+const { selectedYear, openYear } = useMuseum()
 const listEl = ref<HTMLElement | null>(null)
 const dimmedYears = ref<Record<number, 'first' | 'second'>>({})
 
