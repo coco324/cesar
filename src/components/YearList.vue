@@ -3,7 +3,7 @@ import { ref, watch } from 'vue'
 import { years, yearsWithContent } from '../data'
 import { fadeOf, useMuseum } from '../composables/useMuseum'
 
-const { selectedYear, selectYear } = useMuseum()
+const { selectedYear, openYear } = useMuseum()
 const listEl = ref<HTMLElement | null>(null)
 
 /** Les années lointaines sont plus pâles */
@@ -32,7 +32,7 @@ watch(
       :style="{ opacity: year === selectedYear ? 1 : opacityOf(year) }"
       class="flex min-h-9 shrink-0 items-center justify-between gap-3 rounded-full px-3 text-[15px] font-semibold transition-colors"
       :class="year === selectedYear ? 'bg-gold font-bold text-night' : 'text-moon hover:bg-white/10'"
-      @click="selectYear(year)"
+      @click="openYear(year)"
     >
       {{ year }}
       <span

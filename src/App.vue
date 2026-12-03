@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted } from 'vue'
 import DateWheel from './components/DateWheel.vue'
+import YearDetails from './components/YearDetails.vue'
 import YearList from './components/YearList.vue'
 import { useMuseum } from './composables/useMuseum'
 
-const { selectedYear, stepYear } = useMuseum()
+const { selectedYear, detailsOpen, stepYear, closeDetails } = useMuseum()
 
 /** Flèches du clavier : année suivante / précédente */
 const KEYS: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
 
 function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') return closeDetails()
+  if (e.target instanceof HTMLInputElement) return // on écrit une réponse : les flèches restent dans le champ
   const delta = KEYS[e.key]
   if (!delta || e.ctrlKey || e.metaKey || e.altKey) return
   e.preventDefault()
@@ -28,10 +31,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     </header>
 
     <main
-      class="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-4 lg:grid-cols-[11rem_minmax(0,1fr)] lg:overflow-hidden lg:px-6"
+      class="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-4 lg:overflow-hidden lg:px-6"
+      :class="detailsOpen ? 'lg:grid-cols-[11rem_minmax(0,1fr)_26rem]' : 'lg:grid-cols-[11rem_minmax(0,1fr)]'"
     >
       <YearList />
       <DateWheel class="hidden lg:block" />
+      <YearDetails v-if="detailsOpen" />
     </main>
 
     <p class="sr-only" aria-live="polite">Année {{ selectedYear }} sélectionnée</p>

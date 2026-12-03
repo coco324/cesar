@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { MIN_YEAR, years, yearsWithContent } from '../data'
 import { useMuseum } from '../composables/useMuseum'
 
-const { selectedYear, selectYear, stepYear } = useMuseum()
+const { selectedYear, openYear, stepYear } = useMuseum()
 
 // Tout est dessiné autour de la lune, placée en (0, 0)
 const R = 560 // rayon de la roue
@@ -74,7 +74,7 @@ function onWheel(e: WheelEvent) {
             :transform="`rotate(${(year - MIN_YEAR) * STEP})`"
             :opacity="opacityOf(year)"
             class="cursor-pointer transition-opacity duration-500"
-            @click="selectYear(year)"
+            @click="openYear(year)"
           >
             <line :x1="R - 14" :x2="R" :transform="`rotate(${STEP / 2})`" stroke="#f2b35e" stroke-opacity="0.5" />
             <line
