@@ -20,8 +20,10 @@ export function useMuseum() {
     selectedYear.value = clamp(year, MIN_YEAR, MAX_YEAR)
   }
 
+  /** Année suivante / précédente, en boucle : après 2046 on revient à 2006 */
   function stepYear(delta: number) {
-    selectYear(selectedYear.value + delta)
+    const count = MAX_YEAR - MIN_YEAR + 1
+    selectedYear.value = MIN_YEAR + ((((selectedYear.value - MIN_YEAR + delta) % count) + count) % count)
   }
 
   return { selectedYear, selectYear, stepYear }
