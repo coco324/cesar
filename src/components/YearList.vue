@@ -23,7 +23,7 @@ watch(
     aria-label="Toutes les années"
     class="relative z-10 flex rounded-2xl border border-gold/40 bg-panel/65 backdrop-blur-md gap-1 overflow-x-auto p-2 lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:p-3"
   >
-    <span class="hidden px-2 pb-2 text-[11px] tracking-[0.15em] text-ice lg:block">TOUTES LES ANNÉES</span>
+    <span class="hidden px-2 pb-2 text-[11px] tracking-[0.15em] text-ice lg:block">TOUTES LES ANNÉES test</span>
     <button
       v-for="year in years"
       :key="year"
