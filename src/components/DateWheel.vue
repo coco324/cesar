@@ -109,9 +109,5 @@ function onWheel(e: WheelEvent) {
       <circle cx="35" cy="-50" r="16" fill="#cfc9b6" />
       <circle cx="70" cy="-18" r="10" fill="#cfc9b6" />
     </svg>
-
-    <p class="pointer-events-none absolute right-4 bottom-4 text-sm text-dust">
-      Molette, flèches du clavier ou clic sur une année
-    </p>
   </div>
 </template>
