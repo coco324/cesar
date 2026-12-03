@@ -1,0 +1,405 @@
+[
+  {
+    "annee": 2006,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2007,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2008,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2009,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2010,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2011,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2012,
+    "titre": "CRISPR-Cas9 : les ciseaux génétiques programmables",
+    "description": "En 2012, Emmanuelle Charpentier et Jennifer Doudna montrent qu'on peut programmer la protéine Cas9 pour couper l'ADN à un endroit précis. L'outil ouvre la voie à de nouvelles thérapies génétiques et vaudra aux deux chercheuses le prix Nobel de chimie en 2020.",
+    "image": "",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Le prix Nobel de chimie 2020 a récompensé les travaux sur CRISPR-Cas9.",
+        "reponse": true,
+        "explication": "Emmanuelle Charpentier et Jennifer Doudna l'ont reçu en 2020."
+      },
+      {
+        "type": "choix",
+        "texte": "Qui a reçu le prix Nobel de chimie 2020 pour CRISPR-Cas9 ?",
+        "propositions": [
+          "Marie Curie et Pierre Curie",
+          "Emmanuelle Charpentier et Jennifer Doudna",
+          "Françoise Barré-Sinoussi et Luc Montagnier"
+        ],
+        "reponse": 1,
+        "explication": "Emmanuelle Charpentier et Jennifer Doudna l'ont reçu en 2020."
+      },
+      {
+        "type": "texte",
+        "texte": "En quelle année l'article fondateur sur CRISPR-Cas9 a-t-il été publié ?",
+        "reponse": [
+          "2012"
+        ],
+        "explication": "L'article fondateur date de 2012."
+      }
+    ]
+  },
+  {
+    "annee": 2013,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2014,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2015,
+    "titre": "L'Accord de Paris sur le climat",
+    "description": "En décembre 2015, près de 200 États adoptent à la COP21 un accord visant à limiter le réchauffement nettement sous 2 °C, en poursuivant l'objectif de 1,5 °C.",
+    "image": "",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "L'Accord de Paris a été adopté en 2015.",
+        "reponse": true,
+        "explication": "Il a été adopté lors de la COP21, en décembre 2015."
+      },
+      {
+        "type": "choix",
+        "texte": "Quel objectif fixe l'Accord de Paris pour le réchauffement ?",
+        "propositions": [
+          "Nettement sous 2 °C",
+          "Sous 3 °C",
+          "Sous 5 °C"
+        ],
+        "reponse": 0,
+        "explication": "Nettement sous 2 °C, en poursuivant l'objectif de 1,5 °C."
+      }
+    ]
+  },
+  {
+    "annee": 2016,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2017,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2018,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2019,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2020,
+    "titre": "Les vaccins à ARN messager",
+    "description": "Fin 2020, les premiers vaccins à ARN messager contre le Covid-19 sont autorisés, moins d'un an après le séquençage du virus. Une prouesse permise par des années de recherche fondamentale.",
+    "image": "",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Les premiers vaccins à ARN messager contre le Covid-19 ont été autorisés fin 2020.",
+        "reponse": true,
+        "explication": "Les premières autorisations datent de décembre 2020."
+      }
+    ]
+  },
+  {
+    "annee": 2021,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2022,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2023,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2024,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2025,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2026,
+    "titre": "Le prompt qui a tout déclenché",
+    "description": "Un soir de décembre 2026, un étudiant tape une phrase au hasard dans le prompt d'une IA obscure. Vingt ans de futur s'ouvrent devant lui. C'est le point de départ de toute cette exposition.",
+    "image": "",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Le voyage dans le futur a commencé par une phrase tapée au hasard dans une IA.",
+        "reponse": true,
+        "explication": "Tout est parti d'un hasard, sans aucune préparation."
+      }
+    ]
+  },
+  {
+    "annee": 2027,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2028,
+    "titre": "Le patch glycémique sans aiguille",
+    "description": "Un patch cutané mesure le glucose en continu et libère l'insuline à la demande. Il met fin aux piqûres quotidiennes pour des millions de personnes diabétiques.",
+    "image": "",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Le patch glycémique remplace les piqûres quotidiennes.",
+        "reponse": true,
+        "explication": "C'est son principal bénéfice : plus d'aiguilles."
+      }
+    ]
+  },
+  {
+    "annee": 2029,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2030,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2031,
+    "titre": "Les forêts-capteurs",
+    "description": "Des arbres équipés de capteurs alimentés par la sève et la lumière surveillent l'humidité, la pollution et les départs de feu. Les pompiers sont alertés en quelques secondes.",
+    "image": "",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Les forêts-capteurs peuvent alerter d'un départ de feu en quelques secondes.",
+        "reponse": true,
+        "explication": "C'est leur usage principal pour les pompiers."
+      }
+    ]
+  },
+  {
+    "annee": 2032,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2033,
+    "titre": "Le Réparateur universel, médaille d'or du concours Lépine",
+    "description": "Un petit boîtier mêlant IA et impression 3D diagnostique l'objet cassé et fabrique la pièce manquante. Il remporte le concours Lépine 2033 et relance la culture de la réparation.",
+    "image": "",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Le Réparateur universel a remporté le concours Lépine en 2033.",
+        "reponse": true,
+        "explication": "Il a décroché la médaille d'or cette année-là."
+      }
+    ]
+  },
+  {
+    "annee": 2034,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2035,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2036,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2037,
+    "titre": "Première centrale à fusion commerciale",
+    "description": "Après des décennies de recherche, une centrale à fusion fournit de l'électricité à une ville entière. Son inauguration marque un tournant pour l'énergie propre.",
+    "image": "",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "La première centrale à fusion commerciale a été mise en service en 2037.",
+        "reponse": true,
+        "explication": "Elle a été inaugurée en 2037."
+      }
+    ]
+  },
+  {
+    "annee": 2038,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2039,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2040,
+    "titre": "Selene-1, première base lunaire habitée en continu",
+    "description": "Un équipage international vit sur la Lune toute l'année. L'eau est extraite de la glace des pôles et l'énergie vient de panneaux solaires installés sur les crêtes ensoleillées.",
+    "image": "",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Selene-1 est occupée en continu depuis 2040.",
+        "reponse": true,
+        "explication": "C'est la première base lunaire habitée toute l'année."
+      },
+      {
+        "type": "texte",
+        "texte": "Sur quel astre est installée la base Selene-1 ?",
+        "reponse": [
+          "Lune",
+          "la Lune"
+        ],
+        "explication": "Selene-1 est installée sur la Lune."
+      }
+    ]
+  },
+  {
+    "annee": 2041,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2042,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2043,
+    "titre": "Les villes-éponges",
+    "description": "Toits végétaux, sols perméables et bassins cachés absorbent les pluies violentes. Les inondations urbaines deviennent rares et l'eau stockée sert à rafraîchir les rues l'été.",
+    "image": "",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "Les villes-éponges absorbent l'eau de pluie au lieu de la laisser ruisseler.",
+        "reponse": true,
+        "explication": "C'est le principe : sols perméables, toits végétaux et bassins."
+      }
+    ]
+  },
+  {
+    "annee": 2044,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  },
+  {
+    "annee": 2045,
+    "titre": "L'enzyme mangeuse de plastique, trouvée par hasard",
+    "description": "Dans un laboratoire étudiant, une boîte de culture oubliée tout un week-end révèle une enzyme capable de digérer le plastique en quelques jours. Elle change la gestion des déchets.",
+    "image": "",
+    "questions": [
+      {
+        "type": "vrai-faux",
+        "texte": "L'enzyme mangeuse de plastique a été découverte grâce à une boîte de culture oubliée.",
+        "reponse": true,
+        "explication": "Un pur hasard de laboratoire."
+      }
+    ]
+  },
+  {
+    "annee": 2046,
+    "titre": "",
+    "description": "",
+    "image": "",
+    "questions": []
+  }
+]
