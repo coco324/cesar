@@ -79,7 +79,7 @@ onUnmounted(() => {
         dimmedYears[year] === 'first' && 'brightness-75 opacity-65',
         dimmedYears[year] === 'second' && 'brightness-50 opacity-35',
       ]"
-      @click="selectYear(year)"
+      @click="openYear(year)"
     >
       {{ year }}
       <span
