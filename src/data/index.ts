@@ -15,3 +15,6 @@ export const years: number[] = Array.from({ length: MAX_YEAR - MIN_YEAR + 1 }, (
 
 /** Années dont la fiche est remplie (titre renseigné) */
 export const yearsWithContent = new Set(annees.filter((a) => a.titre.trim() !== '').map((a) => a.annee))
+
+/** Fiche d'une année */
+export const anneeOf = (year: number) => annees.find((a) => a.annee === year)
