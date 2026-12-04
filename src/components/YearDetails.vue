@@ -4,12 +4,14 @@ import { anneeOf } from '../data'
 import { useMuseum } from '../composables/useMuseum'
 import QuestionCard from './QuestionCard.vue'
 
-const { selectedYear, fromSpin, closeDetails } = useMuseum()
-const annee = computed(() => anneeOf(selectedYear.value))
+const { selectedYear, previewYear, fromSpin, closeDetails } = useMuseum()
+/** Année affichée : celle de l'aperçu pendant la rotation lente, sinon l'année sélectionnée */
+const shownYear = computed(() => previewYear.value ?? selectedYear.value)
+const annee = computed(() => anneeOf(shownYear.value))
 
 /** Le quiz s'affiche après le clic sur « Passer au quiz » ; il se referme quand l'année change */
 const quizOuvert = ref(false)
-watch(selectedYear, () => (quizOuvert.value = false))
+watch(shownYear, () => (quizOuvert.value = false))
 </script>
 
 <template>
@@ -18,7 +20,7 @@ watch(selectedYear, () => (quizOuvert.value = false))
     aria-labelledby="details-title"
   >
     <div class="flex items-start justify-between gap-3">
-      <h2 id="details-title" class="font-display text-6xl leading-none font-bold text-gold">{{ selectedYear }}</h2>
+      <h2 id="details-title" class="font-display text-6xl leading-none font-bold text-gold">{{ shownYear }}</h2>
       <button
         type="button"
         aria-label="Fermer le détail"
@@ -54,7 +56,7 @@ watch(selectedYear, () => (quizOuvert.value = false))
       <template v-if="fromSpin && annee.questions.length">
         <!-- :key avec l'année : les réponses repartent de zéro quand on change d'année -->
         <template v-if="quizOuvert">
-          <QuestionCard v-for="(question, i) in annee.questions" :key="`${selectedYear}-${i}`" :question="question" />
+          <QuestionCard v-for="(question, i) in annee.questions" :key="`${shownYear}-${i}`" :question="question" />
         </template>
         <button
           v-else
@@ -68,7 +70,7 @@ watch(selectedYear, () => (quizOuvert.value = false))
     </template>
 
     <div v-else class="flex flex-col gap-2 rounded-xl bg-night/60 p-4">
-      <p class="font-display text-xl font-bold">Rien d’exposé en {{ selectedYear }}</p>
+      <p class="font-display text-xl font-bold">Rien d’exposé en {{ shownYear }}</p>
       <p class="text-sm text-dust">Ce souvenir est encore flou. Cette salle est en cours d’installation.</p>
     </div>
   </aside>
