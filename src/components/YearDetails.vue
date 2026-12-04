@@ -16,7 +16,7 @@ watch(shownYear, () => (quizOuvert.value = false))
 
 <template>
   <aside
-    class="flex min-h-0 flex-col gap-4 overflow-y-auto rounded-2xl border border-gold/40 bg-panel/65 p-5 backdrop-blur-md"
+    class="flex min-h-0 flex-col gap-5 overflow-y-auto rounded-2xl border border-gold/40 bg-panel/65 p-7 backdrop-blur-md"
     aria-labelledby="details-title"
   >
     <div class="flex items-start justify-between gap-3">
@@ -34,7 +34,7 @@ watch(shownYear, () => (quizOuvert.value = false))
     <template v-if="annee?.titre">
       <h3 class="font-display text-2xl leading-tight font-bold">{{ annee.titre }}</h3>
 
-      <img v-if="annee.image" :src="annee.image" :alt="annee.titre" class="h-40 w-full rounded-xl object-cover" />
+      <img v-if="annee.image" :src="annee.image" :alt="annee.titre" class="h-80 w-full rounded-xl object-cover" />
       <div
         v-else
         class="grid h-40 place-items-center rounded-xl bg-linear-135 from-gold/40 to-[#3b2a55] text-sm text-dust"
