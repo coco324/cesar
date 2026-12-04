@@ -1,6 +1,10 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
 import type { Annee } from '../models/Annee'
+import heureuxGauche from '../assets/croupier/croupier_heureux_doigt_gauche.png'
+import heureuxDroit from '../assets/croupier/croupier_heureux_doigt_droit.png'
+import moqueurGauche from '../assets/croupier/croupier_moqueur_doigt_gauche.png'
+import moqueurDroit from '../assets/croupier/croupier_moqueur_doigt_droit.png'
 
 const props = defineProps<{ question: Annee['questions'][number] }>()
 
@@ -12,6 +16,23 @@ const saisie = ref('')
 const normaliser = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase()
 
+/* --- Le croupier réagit à la réponse --- */
+const PHRASES = {
+  juste: ['Banco ! La maison s’incline.', 'Jackpot ! Bien joué.', 'Tout sur le bon numéro !', 'Rien ne va plus… sauf vous !'],
+  faux: ['Perdu ! La maison gagne.', 'Mauvaise mise, mon ami…', 'Ah ! Le hasard ne vous sourit pas.', 'Rouge… et c’était noir !'],
+}
+const tirer = <T,>(liste: T[]) => liste[Math.floor(Math.random() * liste.length)]!
+const croupier = ref({ image: '', phrase: '' })
+/** true pendant que le croupier est affiché par-dessus la page */
+const popup = ref(false)
+let minuteur: number | undefined
+
+function fermerPopup() {
+  popup.value = false
+  clearTimeout(minuteur)
+}
+onBeforeUnmount(fermerPopup)
+
 function repondre(valeur: boolean | number | string) {
   if (correct.value !== null) return
   const q = props.question
@@ -21,6 +42,14 @@ function repondre(valeur: boolean | number | string) {
   } else {
     correct.value = q.reponse === valeur
   }
+  croupier.value = correct.value
+    ? { image: tirer([heureuxGauche, heureuxDroit]), phrase: tirer(PHRASES.juste) }
+    : { image: tirer([moqueurGauche, moqueurDroit]), phrase: tirer(PHRASES.faux) }
+  // Le croupier surgit et donne l'explication, puis disparaît seul (ou au clic) :
+  // 3 s + le temps de lire l'explication (environ 60 ms par caractère)
+  popup.value = true
+  clearTimeout(minuteur)
+  minuteur = setTimeout(fermerPopup, 3000 + props.question.explication.length * 60)
 }
 
 const bouton =
@@ -84,7 +113,33 @@ const bouton =
         {{ correct ? 'Bien vu !' : 'Raté…' }}
         <template v-if="!correct && question.type === 'texte'">La réponse était « {{ question.reponse[0] }} ».</template>
       </p>
-      <p v-if="question.explication" class="text-sm text-dust">{{ question.explication }}</p>
     </div>
   </section>
+
+  <!-- Le croupier surgit en bas à droite, par-dessus le reste (Teleport = rendu directement dans <body>) -->
+  <Teleport to="body">
+    <Transition
+      enter-from-class="translate-x-10 translate-y-10 scale-75 opacity-0"
+      enter-active-class="origin-bottom-right transition duration-300 ease-out"
+      leave-to-class="opacity-0"
+      leave-active-class="transition duration-200"
+    >
+      <div
+        v-if="popup"
+        class="fixed right-4 bottom-4 z-50 flex cursor-pointer items-end gap-2"
+        title="Cliquer pour fermer"
+        @click="fermerPopup"
+      >
+        <div
+          class="mb-32 flex max-w-80 flex-col gap-1 rounded-2xl rounded-br-none px-5 py-3 text-night shadow-xl"
+          :class="correct ? 'bg-ok' : 'bg-ko'"
+        >
+          <p class="font-display text-xl font-bold">{{ croupier.phrase }}</p>
+          <!-- C'est le croupier qui donne l'explication -->
+          <p v-if="question.explication" class="text-sm leading-snug">{{ question.explication }}</p>
+        </div>
+        <img :src="croupier.image" alt="" class="w-52 drop-shadow-2xl" />
+      </div>
+    </Transition>
+  </Teleport>
 </template>
