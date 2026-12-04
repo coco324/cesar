@@ -32,7 +32,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
     <main
       class="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-4 lg:overflow-hidden lg:px-6"
-      :class="detailsOpen ? 'lg:grid-cols-[11rem_minmax(0,1fr)_26rem]' : 'lg:grid-cols-[11rem_minmax(0,1fr)]'"
+      :class="detailsOpen ? 'lg:grid-cols-[11rem_minmax(0,1fr)_42rem]' : 'lg:grid-cols-[11rem_minmax(0,1fr)]'"
     >
       <YearList />
       <DateWheel class="hidden lg:block" />
