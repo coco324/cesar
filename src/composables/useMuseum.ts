@@ -11,6 +11,13 @@ const selectedYear = ref(PRESENT_YEAR)
 const detailsOpen = ref(false)
 /** true quand l'année affichée a été tirée en tournant la roue (le quiz est alors disponible) */
 const fromSpin = ref(false)
+/**
+ * Année montrée pendant que la roue tourne seule à l'arrivée (null = pas d'aperçu).
+ * Le détail affiche cette année-là sans toucher à selectedYear.
+ */
+const previewYear = ref<number | null>(null)
+/** Passe à true dès que le visiteur ferme l'aperçu : il ne se rouvre plus */
+let previewStopped = false
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
@@ -23,6 +30,7 @@ export function useMuseum() {
   function selectYear(year: number) {
     selectedYear.value = clamp(year, MIN_YEAR, MAX_YEAR)
     fromSpin.value = false
+    previewYear.value = null
   }
 
   /** Année suivante / précédente, en boucle : après 2046 on revient à 2006 */
@@ -30,6 +38,7 @@ export function useMuseum() {
     const count = MAX_YEAR - MIN_YEAR + 1
     selectedYear.value = MIN_YEAR + ((((selectedYear.value - MIN_YEAR + delta) % count) + count) % count)
     fromSpin.value = false
+    previewYear.value = null
   }
 
   /** Clic sur une année (ou fin de tirage de la roue, spin = true) : on la sélectionne et on ouvre son détail */
@@ -41,7 +50,23 @@ export function useMuseum() {
 
   function closeDetails() {
     detailsOpen.value = false
+    previewYear.value = null
+    previewStopped = true
   }
 
-  return { selectedYear, detailsOpen, fromSpin, selectYear, stepYear, openYear, closeDetails }
+  /** Pendant la rotation lente : montre le détail de l'année qui passe sous le repère */
+  function preview(year: number) {
+    if (previewStopped || previewYear.value === year) return
+    previewYear.value = year
+    detailsOpen.value = true
+  }
+
+  /** Fin de l'aperçu (le visiteur a pris la main) */
+  function stopPreview() {
+    if (previewYear.value === null) return
+    previewYear.value = null
+    detailsOpen.value = false
+  }
+
+  return { selectedYear, detailsOpen, fromSpin, previewYear, preview, stopPreview, selectYear, stepYear, openYear, closeDetails }
 }

@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { MIN_YEAR, years, yearsWithContent } from '../data'
 import { useMuseum } from '../composables/useMuseum'
 
-const { selectedYear, openYear, stepYear } = useMuseum()
+const { selectedYear, openYear, stepYear, preview, stopPreview } = useMuseum()
 
 // Tout est dessiné autour de la lune, placée en (0, 0)
 const R = 560 // rayon de la roue
@@ -48,8 +48,37 @@ const turn = (duration: number) =>
     onComplete: sync,
   })
 
-onMounted(() => turn(0))
 watch(selectedYear, () => turn(0.6))
+
+/* --- À l'arrivée : la roue tourne lentement toute seule, et la lune « respire » pour inviter au clic --- */
+const pulse = ref<SVGCircleElement | null>(null)
+let pulseAnim: gsap.core.Tween | undefined
+
+onMounted(() => {
+  turn(0)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  gsap.to(wheel.value, {
+    rotation: '-=360',
+    svgOrigin: '0 0',
+    duration: 180,
+    ease: 'none',
+    repeat: -1,
+    onUpdate() {
+      sync()
+      // Le détail suit la roue : on montre chaque année qui a une fiche quand elle passe sous le repère
+      if (yearsWithContent.has(current.value)) preview(current.value)
+    },
+    onInterrupt: stopPreview,
+  })
+
+  // Onde dorée qui part de la lune, en boucle, jusqu'au premier tirage
+  pulseAnim = gsap.fromTo(
+    pulse.value,
+    { scale: 1, opacity: 0.9 },
+    { scale: 1.6, opacity: 0, svgOrigin: '0 0', duration: 1.6, ease: 'power1.out', repeat: -1, repeatDelay: 0.4 },
+  )
+})
 
 // Clic sur la lune : la roue fait plusieurs tours et s'arrête sur une année au hasard
 const spinning = ref(false)
@@ -64,6 +93,9 @@ function spin() {
   while (target > now - 720) target -= 360
 
   spinning.value = true
+  // Le visiteur a compris : on arrête l'onde autour de la lune
+  pulseAnim?.kill()
+  gsap.set(pulse.value, { opacity: 0 })
   gsap.to(wheel.value, {
     rotation: target,
     svgOrigin: '0 0',
@@ -146,8 +178,15 @@ function onWheel(e: WheelEvent) {
       <!-- Repère : triangle pointé vers la roue -->
       <path :d="`M${R + 18},-11 l-16,11 l16,11 Z`" :transform="`rotate(${POINTER})`" fill="#f2b35e" />
 
+      <!-- Indication écrite en arc autour de la lune -->
+      <path id="hint-arc" d="M0,-158 A158,158 0 0 1 158,0" fill="none" />
+      <text class="pointer-events-none select-none" fill="#f2b35e" font-size="12" font-weight="600" letter-spacing="1.5">
+        <textPath href="#hint-arc" startOffset="50%" text-anchor="middle">✦ CLIQUE SUR LA LUNE ✦</textPath>
+      </text>
+
       <!-- La lune et son halo -->
       <circle r="220" fill="url(#moon-glow)" class="pointer-events-none" />
+      <circle ref="pulse" r="110" fill="none" stroke="#f2b35e" stroke-width="3" opacity="0" class="pointer-events-none" />
       <!-- Clic sur la lune = année au hasard -->
       <g
         class="cursor-pointer transition-[filter] hover:brightness-110"
