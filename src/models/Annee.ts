@@ -3,7 +3,7 @@ export class Annee {
   annee: number
   titre: string
   description: string
-  /** URL de l'image (dans le JSON : nom du fichier de src/assets/images, ex. "2037.png") */
+  /** URL de l'image (dans le JSON : nom du fichier de src/assets/images, ex. "2006.jpeg") */
   image: string
   /**
    * Questions de l'année, de trois types :

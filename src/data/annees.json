@@ -7,9 +7,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Twitter a été lancé en 2006.",
-        "reponse": true,
-        "explication": "La plateforme a vu le jour cette année-là."
+        "texte": "Twitter a été lancé en l'an 2000.",
+        "reponse": false,
+        "explication": "Twitter a été lancé plus tard, en 2006."
       }
     ]
   },
@@ -35,9 +35,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Le LHC est situé au CERN.",
-        "reponse": true,
-        "explication": "Il s'agit de l'infrastructure de recherche du CERN."
+        "texte": "Le LHC est un accélérateur de particules situé en plein désert américain.",
+        "reponse": false,
+        "explication": "Il est situé sous la frontière franco-suisse au CERN."
       }
     ]
   },
@@ -49,9 +49,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "De l'eau a été confirmée sur la Lune en 2009.",
+        "texte": "De l'eau glacée a été découverte au fond des cratères lunaires.",
         "reponse": true,
-        "explication": "La mission LCROSS a permis cette découverte majeure."
+        "explication": "La mission LCROSS a permis de confirmer cette présence."
       }
     ]
   },
@@ -63,9 +63,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Instagram est né en 2010.",
-        "reponse": true,
-        "explication": "L'application a été lancée cette année-là."
+        "texte": "Instagram est une application dédiée exclusivement à l'écoute de musique.",
+        "reponse": false,
+        "explication": "C'est une application de partage de photos et de vidéos."
       }
     ]
   },
@@ -77,9 +77,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "La peste bovine a été totalement éradiquée.",
-        "reponse": true,
-        "explication": "C'est l'une des rares maladies de l'histoire à avoir été éradiquée."
+        "texte": "La peste bovine est la première maladie animale de l'histoire à avoir été éradiquée.",
+        "reponse": false,
+        "explication": "C'est la deuxième, après la variole qui touchait l'humain (et la première pour les animaux)."
       }
     ]
   },
@@ -91,9 +91,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Le boson de Higgs a été découvert en 2012.",
+        "texte": "Le boson de Higgs aide à expliquer l'origine de la masse des particules.",
         "reponse": true,
-        "explication": "Cette découverte a validé une pierre angulaire du modèle standard de la physique."
+        "explication": "C'est le rôle fondamental de cette particule dans le modèle standard."
       }
     ]
   },
@@ -105,9 +105,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Les organoïdes sont cultivés à partir de cellules souches.",
-        "reponse": true,
-        "explication": "Ils permettent de modéliser des tissus humains en laboratoire."
+        "texte": "Les organoïdes sont cultivés directement à partir de plastique recyclé.",
+        "reponse": false,
+        "explication": "Ils sont cultivés à partir de cellules souches."
       }
     ]
   },
@@ -119,9 +119,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "La mission Rosetta a permis de poser un robot sur une comète.",
-        "reponse": true,
-        "explication": "C'était une première mondiale pour l'exploration spatiale."
+        "texte": "Le robot Philae s'est posé sur la planète Mars.",
+        "reponse": false,
+        "explication": "Il s'est posé sur la surface d'une comète (Tchouri)."
       }
     ]
   },
@@ -133,9 +133,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "L'immunothérapie aide le propre système immunitaire à combattre le cancer.",
-        "reponse": true,
-        "explication": "C'est le principe fondamental de ce traitement novateur."
+        "texte": "L'immunothérapie consiste à remplacer le système immunitaire par une machine.",
+        "reponse": false,
+        "explication": "Elle stimule le propre système immunitaire du patient pour qu'il combatte les tumeurs."
       }
     ]
   },
@@ -147,9 +147,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Les ondes gravitationnelles avaient été prédites par Albert Einstein.",
-        "reponse": true,
-        "explication": "Leur détection en 2016 a validé sa théorie de la relativité générale."
+        "texte": "Les ondes gravitationnelles ont permis de valider une prédiction d'Isaac Newton.",
+        "reponse": false,
+        "explication": "C'est une prédiction de la théorie de la relativité générale d'Albert Einstein."
       }
     ]
   },
@@ -161,9 +161,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "La vaccination joue un rôle clé dans la lutte contre la polio.",
-        "reponse": true,
-        "explication": "Les campagnes de vaccination ont permis de réduire considérablement les cas."
+        "texte": "La polio se transmet par voie aérienne comme la grippe.",
+        "reponse": false,
+        "explication": "Le virus de la polio se propage principalement par voie féco-orale ou par l'eau contaminée."
       }
     ]
   },
@@ -175,9 +175,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "TESS est un télescope spatial de la NASA.",
+        "texte": "Le télescope TESS a pour mission principale de chercher des exoplanètes.",
         "reponse": true,
-        "explication": "Il est dédié à la recherche d'exoplanètes."
+        "explication": "Il est spécifiquement conçu pour détecter des planètes extrasolaires."
       }
     ]
   },
@@ -189,9 +189,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Cette image montre un trou noir supermassif.",
-        "reponse": true,
-        "explication": "C'est la première fois qu'un trou noir a pu être visualisé directement."
+        "texte": "La première photo d'un trou noir a été prise dans notre système solaire.",
+        "reponse": false,
+        "explication": "Le trou noir photographié se situe au centre de la galaxie M87, bien en dehors de notre système solaire."
       }
     ]
   },
@@ -203,9 +203,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Les vaccins à ARNm ont connu une percée majeure en 2020.",
-        "reponse": true,
-        "explication": "Cette technologie innovante a été déployée mondialement."
+        "texte": "Les vaccins à ARNm utilisent des virus vivants affaiblis pour immuniser.",
+        "reponse": false,
+        "explication": "Ils utilisent des instructions génétiques (ARNm) et non un virus vivant."
       }
     ]
   },
@@ -217,9 +217,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Le télescope James-Webb est le plus puissant jamais envoyé dans l'espace.",
+        "texte": "Le télescope James-Webb observe principalement dans l'infrarouge.",
         "reponse": true,
-        "explication": "Il permet d'observer l'univers lointain avec une précision inédite."
+        "explication": "Il est optimisé pour l'observation infrarouge afin de voir à travers les nuages de poussière cosmique."
       }
     ]
   },
@@ -231,37 +231,37 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "L'expérience a généré un gain net d'énergie.",
-        "reponse": true,
-        "explication": "C'est une étape historique vers une énergie propre et inépuisable."
+        "texte": "La fusion nucléaire produit des déchets hautement radioactifs pendant des millénaires comme la fission.",
+        "reponse": false,
+        "explication": "La fusion ne produit pas de déchets radioactifs à long terme de la même manière que la fission."
       }
     ]
   },
   {
     "annee": 2023,
     "titre": "Démocratisation mondiale de l'intelligence artificielle générative",
-    "description": "Les outils d'IA générative deviennent accessibles au grand public, transformant les méthodes de travail dans l'éducation, la recherche, la programmation et la création artistique.",
+    "description": "Les outils d'intelligence artificielle générative deviennent accessibles au grand public, transformant les méthodes de travail dans l'éducation, la recherche, la programmation et la création artistique.",
     "image": "2023.png",
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "L'intelligence artificielle générative s'est largement démocratisée en 2023.",
-        "reponse": true,
-        "explication": "Elle a connu une adoption massive à travers le monde."
+        "texte": "L'IA générative est restée strictement confidentielle et réservée aux ingénieurs en 2023.",
+        "reponse": false,
+        "explication": "Elle a au contraire connu une démocratisation massive auprès du grand public cette année-là."
       }
     ]
   },
   {
     "annee": 2024,
-    "titre": "Succès de la mission lunaire Change 6",
+    "titre": "Succès de la mission lunaire Chang'e 6",
     "description": "La Chine réussit pour la première fois de l'histoire à ramener sur Terre des échantillons de roche prélevés sur la face cachée de la Lune.",
     "image": "2024.png",
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Chang'e 6 a exploré la face cachée de la Lune.",
+        "texte": "Chang'e 6 a ramené des échantillons de la face cachée de la Lune.",
         "reponse": true,
-        "explication": "La mission a rapporté des échantillons inédits de cette zone."
+        "explication": "C'était une première historique mondiale."
       }
     ]
   },
@@ -273,9 +273,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "L'énergie solaire a connu une forte baisse de coût.",
+        "texte": "L'énergie solaire est devenue l'une des sources d'électricité les plus économiques.",
         "reponse": true,
-        "explication": "Elle est devenue l'une des sources d'électricité les plus économiques."
+        "explication": "Ses coûts de production ont chuté au point de battre des records mondiaux."
       }
     ]
   },
@@ -287,9 +287,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "La thérapie génique cible les maladies d'origine génétique.",
+        "texte": "La thérapie génique modifie ou remplace un gène défectueux dans les cellules du patient.",
         "reponse": true,
-        "explication": "Elle permet d'intervenir directement sur le matériel génétique défectueux."
+        "explication": "C'est le principe de base de cette approche médicale innovante."
       }
     ]
   },
@@ -301,9 +301,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Ce parc éolien est installé en mer.",
-        "reponse": true,
-        "explication": "Il s'agit d'un parc éolien flottant en milieu marin."
+        "texte": "Ce parc éolien est installé sur la terre ferme, en plein désert.",
+        "reponse": false,
+        "explication": "Il s'agit d'un parc éolien flottant installé en milieu marin."
       }
     ]
   },
@@ -329,9 +329,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Ces bus fonctionnent grâce à l'hydrogène vert.",
-        "reponse": true,
-        "explication": "C'est la source d'énergie propre utilisée pour propulser ces véhicules."
+        "texte": "Ces bus fonctionnent au diesel classique pour économiser de l'énergie.",
+        "reponse": false,
+        "explication": "Ils fonctionnent à l'hydrogène vert, une source d'énergie propre."
       }
     ]
   },
@@ -357,9 +357,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Les forêts-capteurs peuvent alerter d'un départ de feu en quelques secondes.",
-        "reponse": true,
-        "explication": "C'est leur usage principal pour les pompiers."
+        "texte": "Les capteurs des forêts fonctionnent grâce à de lourdes batteries au charbon.",
+        "reponse": false,
+        "explication": "Ils sont alimentés naturellement par la sève des arbres et la lumière."
       }
     ]
   },
@@ -371,9 +371,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Ces terminaux fonctionnent à l'énergie solaire.",
-        "reponse": true,
-        "explication": "Ils sont conçus pour être autonomes dans les zones reculées."
+        "texte": "Ces terminaux éducatifs nécessitent d'être branchés en permanence sur le réseau électrique.",
+        "reponse": false,
+        "explication": "Ils sont solaires et autonomes pour fonctionner dans les zones les plus reculées."
       }
     ]
   },
@@ -394,14 +394,14 @@
   {
     "annee": 2034,
     "titre": "Première ligne de train à sustentation magnétique transcontinentale",
-    "description": "Mise en service d'un train à grande vitesse par larmes magnétiques sous vide partiel, reliant plusieurs capitales européennes en moins de deux heures sans émissions de carbone.",
+    "description": "Mise en service d'un train à grande vitesse par lévitation magnétique sous vide partiel, reliant plusieurs capitales européennes en moins de deux heures sans émissions de carbone.",
     "image": "2034.png",
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Ce train utilise la technologie de sustentation magnétique.",
-        "reponse": true,
-        "explication": "C'est ce qui lui permet d'atteindre de très grandes vitesses."
+        "texte": "Ce train fonctionne avec une locomotive à vapeur traditionnelle.",
+        "reponse": false,
+        "explication": "Il utilise la lévitation magnétique sous vide partiel, sans émissions de carbone."
       }
     ]
   },
@@ -413,9 +413,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Ces récifs artificiels aident à restaurer la vie marine.",
-        "reponse": true,
-        "explication": "Ils servent de support aux coraux pour recréer des écosystèmes."
+        "texte": "Ces récifs artificiels sont fabriqués en plastique polluant.",
+        "reponse": false,
+        "explication": "Ils sont imprimés en 3D avec du calcaire naturel poreux pour accueillir les coraux."
       }
     ]
   },
@@ -427,9 +427,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Cette maladie est due à un parasite transmis par l'eau.",
+        "texte": "La filtration de l'eau a joué un rôle clé dans l'éradication de cette maladie.",
         "reponse": true,
-        "explication": "La filtration de l'eau a joué un rôle clé dans son éradication."
+        "explication": "Le parasite étant transmis par l'eau, sa filtration a permis de stopper la contamination."
       }
     ]
   },
@@ -441,9 +441,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "La première centrale à fusion commerciale a été mise en service en 2037.",
-        "reponse": true,
-        "explication": "Elle a été inaugurée en 2037."
+        "texte": "Cette centrale brûle du charbon pour alimenter la ville.",
+        "reponse": false,
+        "explication": "Il s'agit d'une centrale à fusion nucléaire, une source d'énergie propre."
       }
     ]
   },
@@ -483,9 +483,18 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Selene-1 est occupée en continu depuis 2040.",
-        "reponse": true,
-        "explication": "C'est la première base lunaire habitée toute l'année."
+        "texte": "Selene-1 est une station sous-marine installée au fond de l'océan Pacifique.",
+        "reponse": false,
+        "explication": "Selene-1 est la première base lunaire habitée toute l'année."
+      },
+      {
+        "type": "texte",
+        "texte": "Sur quel astre est installée la base Selene-1 ?",
+        "reponse": [
+          "Lune",
+          "la Lune"
+        ],
+        "explication": "Selene-1 est installée sur la Lune."
       }
     ]
   },
@@ -497,9 +506,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Ces vêtements utilisent la lumière du soleil pour nettoyer l'air.",
-        "reponse": true,
-        "explication": "C'est l'action des fibres photocatalytiques activées par le soleil."
+        "texte": "Ces vêtements rejettent davantage de gaz polluants lorsqu'ils sont exposés au soleil.",
+        "reponse": false,
+        "explication": "Au contraire, leurs fibres photocatalytiques neutralisent la pollution grâce à la lumière du soleil."
       }
     ]
   },
@@ -525,9 +534,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "Les villes-éponges absorbent l'eau de pluie au lieu de la laisser ruisseler.",
-        "reponse": true,
-        "explication": "C'est le principe : sols perméables, toits végétaux et bassins."
+        "texte": "Les villes-éponges recouvrent tous les espaces verts de béton imperméable.",
+        "reponse": false,
+        "explication": "Elles utilisent au contraire des sols perméables et des toits végétaux pour absorber l'eau de pluie."
       }
     ]
   },
@@ -553,9 +562,9 @@
     "questions": [
       {
         "type": "vrai-faux",
-        "texte": "L'enzyme mangeuse de plastique a été découverte grâce à une boîte de culture oubliée.",
-        "reponse": true,
-        "explication": "Un pur hasard de laboratoire."
+        "texte": "Il faut plusieurs siècles à cette enzyme pour dégrader un morceau de plastique.",
+        "reponse": false,
+        "explication": "Cette enzyme est capable de digérer le plastique en seulement quelques jours."
       }
     ]
   },
