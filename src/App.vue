@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import Chatbot from './components/Chatbot.vue'
 import CollectionView from './components/CollectionView.vue'
+import MaCollection from './components/MaCollection.vue'
 import DateWheel from './components/DateWheel.vue'
 import YearDetails from './components/YearDetails.vue'
 import YearList from './components/YearList.vue'
@@ -38,6 +40,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         <h1 class="font-display text-xl font-bold text-gold">MUSÉE 2046</h1>
         <span class="hidden text-xs tracking-[0.15em] text-ice sm:inline">NUIT DE L’INFO 2026 · 20ÈME ÉDITION</span>
       </div>
+
+      <!-- div : MaCollection a deux racines (bouton + Teleport), la classe ne passerait pas -->
+      <div class="ml-auto"><MaCollection /></div>
 
       <!-- Navigation entre la Roue et la Collection -->
       <nav aria-label="Navigation principale" class="flex gap-1 rounded-full border border-gold/40 bg-panel/65 p-1 backdrop-blur-md">
@@ -77,6 +82,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     </main>
 
     <CollectionView v-else class="mt-4" @open-year="openFromCollection" />
+
+    <!-- Le guide du musée (bulle 💬 en bas à gauche) : après le v-if / v-else ci-dessus -->
+    <Chatbot />
 
     <p class="sr-only" aria-live="polite">Année {{ selectedYear }} sélectionnée</p>
   </div>

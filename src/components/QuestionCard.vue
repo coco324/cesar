@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue'
 import { useMuseum } from '../composables/useMuseum'
+import { useCollection } from '../composables/useCollection'
 import type { Annee } from '../models/Annee'
 import heureuxGauche from '../assets/croupier/croupier_heureux_doigt_gauche.png'
 import heureuxDroit from '../assets/croupier/croupier_heureux_doigt_droit.png'
@@ -11,6 +12,7 @@ import moqueurDroit from '../assets/croupier/croupier_moqueur_doigt_droit.png'
 const props = defineProps<{ question: Annee['questions'][number]; annee: number }>()
 
 const { noterReponse } = useMuseum()
+const { envoyerReponse } = useCollection()
 
 /** null = pas encore répondu, sinon true/false selon la réponse */
 const correct = ref<boolean | null>(null)
@@ -47,6 +49,7 @@ function repondre(valeur: boolean | number | string) {
     correct.value = q.reponse === valeur
   }
   noterReponse(props.annee, correct.value)
+  if (q.type === 'vrai-faux') envoyerReponse(props.annee, valeur as boolean) // collection (le serveur corrige)
   croupier.value = correct.value
     ? { image: tirer([heureuxGauche, heureuxDroit]), phrase: tirer(PHRASES.juste) }
     : { image: tirer([moqueurGauche, moqueurDroit]), phrase: tirer(PHRASES.faux) }

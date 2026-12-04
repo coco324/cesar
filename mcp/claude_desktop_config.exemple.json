@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "musee": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://192.168.12.206/mcp",
+        "--allow-http",
+        "--header",
+        "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer COLLE_TON_JETON_ICI"
+      }
+    }
+  }
+}
