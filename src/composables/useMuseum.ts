@@ -18,9 +18,9 @@ const fromSpin = ref(false)
 const previewYear = ref<number | null>(null)
 /** Passe à true dès que le visiteur ferme l'aperçu : il ne se rouvre plus */
 let previewStopped = false
-/** Résultat du quiz par année : 'juste' (vert) ou 'faux' (rouge). C'est la dernière réponse qui compte. */
 /** true pendant le tirage de la roue : toute autre navigation est bloquée pour ne pas fausser le résultat */
 const spinning = ref(false)
+/** Résultat du quiz par année : 'juste' (vert) ou 'faux' (rouge). C'est la dernière réponse qui compte. */
 const resultats = reactive<Record<number, 'juste' | 'faux'>>(lireResultats())
 
 /* --- Les résultats sont gardés dans le navigateur (localStorage) : ils survivent à un rafraîchissement --- */
@@ -41,6 +41,7 @@ watch(resultats, () => {
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
+/* --- Collection : les années déjà visitées, gardées dans le navigateur --- */
 const STORAGE_KEY = 'musee-2046-visited'
 const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]') as number[]
 const visitedYears = ref<Set<number>>(new Set(saved))
@@ -108,5 +109,9 @@ export function useMuseum() {
     resultats[year] = juste ? 'juste' : 'faux'
   }
 
-  return { spinning, resultats, noterReponse, selectedYear, detailsOpen, fromSpin, previewYear, preview, stopPreview, selectYear, stepYear, openYear, closeDetails }
+  return {
+    visitedYears, // utilisé par App.vue et CollectionView.vue (le merge de « collection » l'avait perdu)
+    spinning,
+    resultats,
+    noterReponse, selectedYear, detailsOpen, fromSpin, previewYear, preview, stopPreview, selectYear, stepYear, openYear, closeDetails }
 }
