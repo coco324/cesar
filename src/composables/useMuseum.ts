@@ -21,6 +21,16 @@ let previewStopped = false
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
+const STORAGE_KEY = 'musee-2046-visited'
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]') as number[]
+const visitedYears = ref<Set<number>>(new Set(saved))
+
+function markVisited(year: number) {
+  if (visitedYears.value.has(year)) return
+  visitedYears.value.add(year)
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...visitedYears.value]))
+}
+
 /** 0 (net) → 1 (très flou) pour les années lointaines */
 export function fadeOf(year: number): number {
   return clamp((year - FADE_START) / (MAX_YEAR - FADE_START), 0, 1)
@@ -31,6 +41,7 @@ export function useMuseum() {
     selectedYear.value = clamp(year, MIN_YEAR, MAX_YEAR)
     fromSpin.value = false
     previewYear.value = null
+    if (detailsOpen.value) markVisited(selectedYear.value)
   }
 
   /** Année suivante / précédente, en boucle : après 2046 on revient à 2006 */
@@ -39,6 +50,7 @@ export function useMuseum() {
     selectedYear.value = MIN_YEAR + ((((selectedYear.value - MIN_YEAR + delta) % count) + count) % count)
     fromSpin.value = false
     previewYear.value = null
+    if (detailsOpen.value) markVisited(selectedYear.value)
   }
 
   /** Clic sur une année (ou fin de tirage de la roue, spin = true) : on la sélectionne et on ouvre son détail */
@@ -46,6 +58,7 @@ export function useMuseum() {
     selectYear(year)
     fromSpin.value = spin
     detailsOpen.value = true
+    markVisited(selectedYear.value)
   }
 
   function closeDetails() {
@@ -68,5 +81,18 @@ export function useMuseum() {
     detailsOpen.value = false
   }
 
-  return { selectedYear, detailsOpen, fromSpin, previewYear, preview, stopPreview, selectYear, stepYear, openYear, closeDetails }
+  return {
+    selectedYear,
+    detailsOpen,
+    fromSpin,
+    previewYear,
+    visitedYears,
+    preview,
+    stopPreview,
+    selectYear,
+    stepYear,
+    openYear,
+    closeDetails,
+    markVisited,
+  }
 }
