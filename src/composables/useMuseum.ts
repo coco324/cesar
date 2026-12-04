@@ -1,4 +1,4 @@
-import { ref } from 'vue'
+import { reactive, ref, watch } from 'vue'
 import { MAX_YEAR, MIN_YEAR, PRESENT_YEAR } from '../data'
 
 /** État global de la visite (module singleton). */
@@ -18,6 +18,26 @@ const fromSpin = ref(false)
 const previewYear = ref<number | null>(null)
 /** Passe à true dès que le visiteur ferme l'aperçu : il ne se rouvre plus */
 let previewStopped = false
+/** Résultat du quiz par année : 'juste' (vert) ou 'faux' (rouge). C'est la dernière réponse qui compte. */
+/** true pendant le tirage de la roue : toute autre navigation est bloquée pour ne pas fausser le résultat */
+const spinning = ref(false)
+const resultats = reactive<Record<number, 'juste' | 'faux'>>(lireResultats())
+
+/* --- Les résultats sont gardés dans le navigateur (localStorage) : ils survivent à un rafraîchissement --- */
+function lireResultats(): Record<number, 'juste' | 'faux'> {
+  try {
+    return JSON.parse(localStorage.getItem('musee-resultats') ?? '{}')
+  } catch {
+    return {} // navigation privée, stockage bloqué ou donnée abîmée : on repart de zéro
+  }
+}
+watch(resultats, () => {
+  try {
+    localStorage.setItem('musee-resultats', JSON.stringify(resultats))
+  } catch {
+    // stockage indisponible : les couleurs resteront jusqu'au rafraîchissement
+  }
+})
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
@@ -31,18 +51,22 @@ export function useMuseum() {
     selectedYear.value = clamp(year, MIN_YEAR, MAX_YEAR)
     fromSpin.value = false
     previewYear.value = null
+    previewStopped = true // le visiteur a pris la main : l'aperçu ne revient plus
   }
 
   /** Année suivante / précédente, en boucle : après 2046 on revient à 2006 */
   function stepYear(delta: number) {
+    if (spinning.value) return
     const count = MAX_YEAR - MIN_YEAR + 1
     selectedYear.value = MIN_YEAR + ((((selectedYear.value - MIN_YEAR + delta) % count) + count) % count)
     fromSpin.value = false
     previewYear.value = null
+    previewStopped = true
   }
 
   /** Clic sur une année (ou fin de tirage de la roue, spin = true) : on la sélectionne et on ouvre son détail */
   function openYear(year: number, spin = false) {
+    if (spinning.value && !spin) return // clic sur une année pendant le tirage : ignoré
     selectYear(year)
     fromSpin.value = spin
     detailsOpen.value = true
@@ -63,10 +87,15 @@ export function useMuseum() {
 
   /** Fin de l'aperçu (le visiteur a pris la main) */
   function stopPreview() {
+    previewStopped = true
     if (previewYear.value === null) return
     previewYear.value = null
     detailsOpen.value = false
   }
 
-  return { selectedYear, detailsOpen, fromSpin, previewYear, preview, stopPreview, selectYear, stepYear, openYear, closeDetails }
+  function noterReponse(year: number, juste: boolean) {
+    resultats[year] = juste ? 'juste' : 'faux'
+  }
+
+  return { spinning, resultats, noterReponse, selectedYear, detailsOpen, fromSpin, previewYear, preview, stopPreview, selectYear, stepYear, openYear, closeDetails }
 }

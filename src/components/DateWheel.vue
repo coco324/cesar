@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import gsap from 'gsap'
 import { MIN_YEAR, years, yearsWithContent } from '../data'
 import { useMuseum } from '../composables/useMuseum'
 
-const { selectedYear, openYear, stepYear, preview, stopPreview } = useMuseum()
+const { selectedYear, openYear, stepYear, preview, stopPreview, resultats, spinning } = useMuseum()
+
+/** Couleur du texte d'une année : vert/rouge selon le quiz, sinon doré pour l'année sous le repère */
+const COULEURS = { juste: '#5fd39a', faux: '#e86a4f' }
 
 // Tout est dessiné autour de la lune, placée en (0, 0)
 const R = 560 // rayon de la roue
@@ -80,11 +83,15 @@ onMounted(() => {
   )
 })
 
+// Quand la roue est retirée (ex. rechargement à chaud de Vite), on arrête ses animations :
+// sinon l'ancienne rotation lente continue en arrière-plan et impose son année au panneau
+onBeforeUnmount(() => gsap.killTweensOf([wheel.value, pulse.value]))
+
 // Clic sur la lune : la roue fait plusieurs tours et s'arrête sur une année au hasard
-const spinning = ref(false)
 function spin() {
   if (spinning.value) return
-  const others = years.filter((y) => y !== selectedYear.value)
+  // Jamais l'année déjà affichée (ni la sélectionnée, ni celle sous le repère pendant la rotation lente)
+  const others = years.filter((y) => y !== selectedYear.value && y !== current.value)
   const year = others[Math.floor(Math.random() * others.length)]!
 
   // Angle final de la roue pour cette année, avec au moins 2 tours complets en plus
@@ -104,9 +111,12 @@ function spin() {
     overwrite: true,
     onUpdate: sync,
     // On ne change l'année qu'à l'arrêt : le croupier et le détail ne dévoilent rien pendant que ça tourne
-    onComplete: () => openYear(year, true), // true = tirée par la roue : le quiz est disponible
+    onComplete: () => {
+      spinning.value = false
+      openYear(year, true) // true = tirée par la roue : le quiz est disponible
+    },
     onInterrupt: () => (spinning.value = false),
-  }).then(() => (spinning.value = false))
+  })
 }
 
 // Molette : une année par « cran »
@@ -164,7 +174,7 @@ function onWheel(e: WheelEvent) {
               text-anchor="middle"
               dominant-baseline="middle"
               class="select-none font-display font-bold"
-              :fill="year === current ? '#f2b35e' : '#f1ecdd'"
+              :fill="resultats[year] ? COULEURS[resultats[year]] : year === current ? '#f2b35e' : '#f1ecdd'"
               :font-size="year === current ? 30 : 20"
             >
               {{ year }}
