@@ -34,6 +34,31 @@ const turn = (duration: number) =>
 onMounted(() => turn(0))
 watch(selectedYear, () => turn(0.6))
 
+// Clic sur la lune : la roue fait plusieurs tours et s'arrête sur une année au hasard
+const spinning = ref(false)
+function spin() {
+  if (spinning.value) return
+  const others = years.filter((y) => y !== selectedYear.value)
+  const year = others[Math.floor(Math.random() * others.length)]!
+
+  // Angle final de la roue pour cette année, avec au moins 2 tours complets en plus
+  const current = Number(gsap.getProperty(wheel.value, 'rotation'))
+  let target = POINTER - (year - MIN_YEAR) * STEP
+  while (target > current - 720) target -= 360
+
+  spinning.value = true
+  gsap.to(wheel.value, {
+    rotation: target,
+    svgOrigin: '0 0',
+    duration: 3,
+    ease: 'power4.out', // démarre vite et ralentit longtemps, comme une vraie roue
+    overwrite: true,
+    // On ne change l'année qu'à l'arrêt : le croupier et le détail ne dévoilent rien pendant que ça tourne
+    onComplete: () => openYear(year),
+    onInterrupt: () => (spinning.value = false),
+  }).then(() => (spinning.value = false))
+}
+
 // Molette : une année par « cran »
 let acc = 0
 function onWheel(e: WheelEvent) {
@@ -104,10 +129,18 @@ function onWheel(e: WheelEvent) {
       <path :d="`M${R + 18},-11 l-16,11 l16,11 Z`" :transform="`rotate(${POINTER})`" fill="#f2b35e" />
 
       <!-- La lune et son halo -->
-      <circle r="220" fill="url(#moon-glow)" />
-      <circle r="110" fill="#e8e4d6" />
-      <circle cx="35" cy="-50" r="16" fill="#cfc9b6" />
-      <circle cx="70" cy="-18" r="10" fill="#cfc9b6" />
+      <circle r="220" fill="url(#moon-glow)" class="pointer-events-none" />
+      <!-- Clic sur la lune = année au hasard -->
+      <g
+        class="cursor-pointer transition-[filter] hover:brightness-110"
+        :class="spinning && 'pointer-events-none'"
+        @click="spin"
+      >
+        <title>Tourner la roue : une année au hasard</title>
+        <circle r="110" fill="#e8e4d6" />
+        <circle cx="35" cy="-50" r="16" fill="#cfc9b6" />
+        <circle cx="70" cy="-18" r="10" fill="#cfc9b6" />
+      </g>
     </svg>
   </div>
 </template>
