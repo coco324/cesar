@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import gsap from 'gsap'
 import { MIN_YEAR, years, yearsWithContent } from '../data'
 import { useMuseum } from '../composables/useMuseum'
@@ -14,14 +14,29 @@ const POINTER = -45 // angle du repère (négatif = vers le haut en SVG)
 /** Le quart de disque visible */
 const quarter = `M0,0 L0,-${R} A${R},${R} 0 0 1 ${R},0 Z`
 
-/** Les années s'estompent en s'éloignant de l'année sélectionnée (2046 et 2006 sont voisines) */
+// Rotation de la roue avec GSAP ; « _short » = chemin le plus court (2046 → 2006 avance d'un cran)
+const wheel = ref<SVGGElement | null>(null)
+
+/**
+ * Position réelle de la roue, en années (ex. 9.4 = entre 2015 et 2016 sous le repère).
+ * Mise à jour à chaque image de l'animation : le dégradé suit la roue même pendant qu'elle tourne.
+ */
+const position = ref(selectedYear.value - MIN_YEAR)
+function sync() {
+  const rotation = Number(gsap.getProperty(wheel.value, 'rotation'))
+  const n = years.length
+  position.value = ((((POINTER - rotation) / STEP) % n) + n) % n
+}
+
+/** Année actuellement sous le repère (celle qui est en doré) */
+const current = computed(() => MIN_YEAR + (Math.round(position.value) % years.length))
+
+/** Les années s'estompent en s'éloignant du repère (2046 et 2006 sont voisines) */
 function opacityOf(year: number) {
-  const d = Math.abs(year - selectedYear.value)
+  const d = Math.abs(year - MIN_YEAR - position.value)
   return Math.max(0.15, 1 - Math.min(d, years.length - d) * 0.17)
 }
 
-// Rotation de la roue avec GSAP ; « _short » = chemin le plus court (2046 → 2006 avance d'un cran)
-const wheel = ref<SVGGElement | null>(null)
 const turn = (duration: number) =>
   gsap.to(wheel.value, {
     rotation: `${POINTER - (selectedYear.value - MIN_YEAR) * STEP}_short`,
@@ -29,6 +44,8 @@ const turn = (duration: number) =>
     duration,
     ease: 'power3.out',
     overwrite: true,
+    onUpdate: sync,
+    onComplete: sync,
   })
 
 onMounted(() => turn(0))
@@ -42,9 +59,9 @@ function spin() {
   const year = others[Math.floor(Math.random() * others.length)]!
 
   // Angle final de la roue pour cette année, avec au moins 2 tours complets en plus
-  const current = Number(gsap.getProperty(wheel.value, 'rotation'))
+  const now = Number(gsap.getProperty(wheel.value, 'rotation'))
   let target = POINTER - (year - MIN_YEAR) * STEP
-  while (target > current - 720) target -= 360
+  while (target > now - 720) target -= 360
 
   spinning.value = true
   gsap.to(wheel.value, {
@@ -53,8 +70,9 @@ function spin() {
     duration: 3,
     ease: 'power4.out', // démarre vite et ralentit longtemps, comme une vraie roue
     overwrite: true,
+    onUpdate: sync,
     // On ne change l'année qu'à l'arrêt : le croupier et le détail ne dévoilent rien pendant que ça tourne
-    onComplete: () => openYear(year),
+    onComplete: () => openYear(year, true), // true = tirée par la roue : le quiz est disponible
     onInterrupt: () => (spinning.value = false),
   }).then(() => (spinning.value = false))
 }
@@ -98,7 +116,7 @@ function onWheel(e: WheelEvent) {
             :key="year"
             :transform="`rotate(${(year - MIN_YEAR) * STEP})`"
             :opacity="opacityOf(year)"
-            class="cursor-pointer transition-opacity duration-500"
+            class="cursor-pointer"
             @click="openYear(year)"
           >
             <line :x1="R - 14" :x2="R" :transform="`rotate(${STEP / 2})`" stroke="#f2b35e" stroke-opacity="0.5" />
@@ -106,16 +124,16 @@ function onWheel(e: WheelEvent) {
               x1="200"
               x2="415"
               stroke="#f2b35e"
-              :stroke-opacity="year === selectedYear ? 0.9 : 0.25"
-              :stroke-width="year === selectedYear ? 2 : 1"
+              :stroke-opacity="year === current ? 0.9 : 0.25"
+              :stroke-width="year === current ? 2 : 1"
             />
             <text
               x="470"
               text-anchor="middle"
               dominant-baseline="middle"
               class="select-none font-display font-bold"
-              :fill="year === selectedYear ? '#f2b35e' : '#f1ecdd'"
-              :font-size="year === selectedYear ? 30 : 20"
+              :fill="year === current ? '#f2b35e' : '#f1ecdd'"
+              :font-size="year === current ? 30 : 20"
             >
               {{ year }}
             </text>

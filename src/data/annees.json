@@ -486,15 +486,6 @@
         "texte": "Selene-1 est occupée en continu depuis 2040.",
         "reponse": true,
         "explication": "C'est la première base lunaire habitée toute l'année."
-      },
-      {
-        "type": "texte",
-        "texte": "Sur quel astre est installée la base Selene-1 ?",
-        "reponse": [
-          "Lune",
-          "la Lune"
-        ],
-        "explication": "Selene-1 est installée sur la Lune."
       }
     ]
   },
