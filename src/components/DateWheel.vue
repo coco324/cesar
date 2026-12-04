@@ -89,7 +89,7 @@ function onWheel(e: WheelEvent) {
 
 <template>
   <div class="relative min-h-0" @wheel.prevent="onWheel">
-    <svg class="absolute inset-0 size-full" viewBox="-70 -590 680 600" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+    <svg class="absolute inset-0 size-full" viewBox="0 -600 620 600" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
       <defs>
         <radialGradient id="wheel-bg" gradientUnits="userSpaceOnUse" cx="0" cy="0" :r="R">
           <stop offset="0.3" stop-color="#2a2347" />

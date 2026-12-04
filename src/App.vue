@@ -35,7 +35,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       :class="detailsOpen ? 'lg:grid-cols-[11rem_minmax(0,1fr)_26rem]' : 'lg:grid-cols-[11rem_minmax(0,1fr)]'"
     >
       <YearList />
-      <DateWheel class="hidden lg:block" />
+      <DateWheel class="hidden lg:-ml-4 lg:block" />
       <YearDetails v-if="detailsOpen" />
     </main>
 
