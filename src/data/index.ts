@@ -7,7 +7,7 @@ export const MAX_YEAR = 2046
 /** Année du voyageur : le « présent » de la Nuit de l'Info */
 export const PRESENT_YEAR = 2026
 
-/** Toutes les images de src/assets/images, indexées par nom de fichier → URL finale (gérée par Vite) */
+/** Images locales de src/assets/images : le JSON donne le nom du fichier (ex. "image": "2006.jpeg") */
 const images = import.meta.glob<string>('../assets/images/*', { eager: true, import: 'default' })
 const imageUrl = (fichier: string) => (fichier ? (images[`../assets/images/${fichier}`] ?? '') : '')
 
