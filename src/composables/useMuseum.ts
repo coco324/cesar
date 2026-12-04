@@ -9,6 +9,8 @@ const FADE_START = 2039
 const selectedYear = ref(PRESENT_YEAR)
 /** true quand le panneau de détail de l'année est ouvert */
 const detailsOpen = ref(false)
+/** true quand l'année affichée a été tirée en tournant la roue (le quiz est alors disponible) */
+const fromSpin = ref(false)
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
@@ -20,17 +22,20 @@ export function fadeOf(year: number): number {
 export function useMuseum() {
   function selectYear(year: number) {
     selectedYear.value = clamp(year, MIN_YEAR, MAX_YEAR)
+    fromSpin.value = false
   }
 
   /** Année suivante / précédente, en boucle : après 2046 on revient à 2006 */
   function stepYear(delta: number) {
     const count = MAX_YEAR - MIN_YEAR + 1
     selectedYear.value = MIN_YEAR + ((((selectedYear.value - MIN_YEAR + delta) % count) + count) % count)
+    fromSpin.value = false
   }
 
-  /** Clic sur une année : on la sélectionne et on ouvre son détail */
-  function openYear(year: number) {
+  /** Clic sur une année (ou fin de tirage de la roue, spin = true) : on la sélectionne et on ouvre son détail */
+  function openYear(year: number, spin = false) {
     selectYear(year)
+    fromSpin.value = spin
     detailsOpen.value = true
   }
 
@@ -38,5 +43,5 @@ export function useMuseum() {
     detailsOpen.value = false
   }
 
-  return { selectedYear, detailsOpen, selectYear, stepYear, openYear, closeDetails }
+  return { selectedYear, detailsOpen, fromSpin, selectYear, stepYear, openYear, closeDetails }
 }

@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { anneeOf } from '../data'
 import { useMuseum } from '../composables/useMuseum'
 import QuestionCard from './QuestionCard.vue'
 
-const { selectedYear, closeDetails } = useMuseum()
+const { selectedYear, fromSpin, closeDetails } = useMuseum()
 const annee = computed(() => anneeOf(selectedYear.value))
+
+/** Le quiz s'affiche après le clic sur « Passer au quiz » ; il se referme quand l'année change */
+const quizOuvert = ref(false)
+watch(selectedYear, () => (quizOuvert.value = false))
 </script>
 
 <template>
@@ -36,10 +40,31 @@ const annee = computed(() => anneeOf(selectedYear.value))
         [image à ajouter]
       </div>
 
-      <p v-if="annee.description" class="text-[15px] leading-relaxed text-dust">{{ annee.description }}</p>
+      <!-- Pendant le quiz, la description est floutée : on ne peut pas y lire les réponses -->
+      <p
+        v-if="annee.description"
+        class="text-[15px] leading-relaxed text-dust transition-[filter] duration-500"
+        :class="quizOuvert && 'blur-sm select-none'"
+        :aria-hidden="quizOuvert"
+      >
+        {{ annee.description }}
+      </p>
 
-      <!-- :key avec l'année : les réponses repartent de zéro quand on change d'année -->
-      <QuestionCard v-for="(question, i) in annee.questions" :key="`${selectedYear}-${i}`" :question="question" />
+      <!-- Le quiz n'est proposé que si l'année a été tirée en tournant la roue -->
+      <template v-if="fromSpin && annee.questions.length">
+        <!-- :key avec l'année : les réponses repartent de zéro quand on change d'année -->
+        <template v-if="quizOuvert">
+          <QuestionCard v-for="(question, i) in annee.questions" :key="`${selectedYear}-${i}`" :question="question" />
+        </template>
+        <button
+          v-else
+          type="button"
+          class="min-h-12 rounded-full bg-gold font-semibold text-night transition hover:brightness-110"
+          @click="quizOuvert = true"
+        >
+          Passer au quiz ({{ annee.questions.length }} {{ annee.questions.length > 1 ? 'questions' : 'question' }})
+        </button>
+      </template>
     </template>
 
     <div v-else class="flex flex-col gap-2 rounded-xl bg-night/60 p-4">
