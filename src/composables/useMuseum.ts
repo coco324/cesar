@@ -41,6 +41,16 @@ watch(resultats, () => {
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
+const STORAGE_KEY = 'musee-2046-visited'
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]') as number[]
+const visitedYears = ref<Set<number>>(new Set(saved))
+
+function markVisited(year: number) {
+  if (visitedYears.value.has(year)) return
+  visitedYears.value.add(year)
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...visitedYears.value]))
+}
+
 /** 0 (net) → 1 (très flou) pour les années lointaines */
 export function fadeOf(year: number): number {
   return clamp((year - FADE_START) / (MAX_YEAR - FADE_START), 0, 1)
@@ -70,6 +80,7 @@ export function useMuseum() {
     selectYear(year)
     fromSpin.value = spin
     detailsOpen.value = true
+    markVisited(selectedYear.value)
   }
 
   function closeDetails() {
