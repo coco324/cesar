@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Musée classique (2006-2019) : murs bordeaux, colonnes, cadres dorés, parquet -->
+  <defs>
+    <linearGradient id="mur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a1620"/>
+      <stop offset="1" stop-color="#5a2230"/>
+    </linearGradient>
+    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b4124"/>
+      <stop offset="1" stop-color="#2e1a0e"/>
+    </linearGradient>
+    <linearGradient id="colonne" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b8ab92"/>
+      <stop offset="0.4" stop-color="#efe6d2"/>
+      <stop offset="1" stop-color="#9c8f77"/>
+    </linearGradient>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6d58a"/>
+      <stop offset="0.5" stop-color="#b8862f"/>
+      <stop offset="1" stop-color="#e9c46a"/>
+    </linearGradient>
+    <radialGradient id="lumiere" cx="0.5" cy="0" r="0.8">
+      <stop offset="0" stop-color="#ffe9b8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="lames" width="80" height="40" patternUnits="userSpaceOnUse">
+      <rect width="80" height="40" fill="none" stroke="#24140a" stroke-opacity="0.5"/>
+      <line x1="40" y1="0" x2="40" y2="20" stroke="#24140a" stroke-opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#mur)"/>
+  <!-- Moulures du plafond -->
+  <rect y="0" width="600" height="60" fill="#2a0f16"/>
+  <rect y="60" width="600" height="8" fill="url(#or)" opacity="0.7"/>
+  <!-- Lambris -->
+  <rect y="560" width="600" height="110" fill="#2a0f16" opacity="0.6"/>
+  <rect y="556" width="600" height="6" fill="url(#or)" opacity="0.6"/>
+
+  <!-- Colonnes -->
+  <g>
+    <rect x="20" y="68" width="60" height="602" fill="url(#colonne)"/>
+    <rect x="10" y="68" width="80" height="22" fill="#d9cdb3"/>
+    <rect x="10" y="648" width="80" height="22" fill="#d9cdb3"/>
+    <rect x="520" y="68" width="60" height="602" fill="url(#colonne)"/>
+    <rect x="510" y="68" width="80" height="22" fill="#d9cdb3"/>
+    <rect x="510" y="648" width="80" height="22" fill="#d9cdb3"/>
+  </g>
+
+  <!-- Tableaux dans des cadres dorés -->
+  <g>
+    <rect x="140" y="140" width="320" height="230" fill="url(#or)"/>
+    <rect x="156" y="156" width="288" height="198" fill="#1e2a3a"/>
+    <path d="M156 354 L240 250 L300 310 L360 230 L444 354 Z" fill="#3d5a4a"/>
+    <circle cx="390" cy="200" r="22" fill="#f2d68a" opacity="0.8"/>
+
+    <rect x="140" y="410" width="140" height="110" fill="url(#or)"/>
+    <rect x="150" y="420" width="120" height="90" fill="#4a2a3a"/>
+    <rect x="320" y="410" width="140" height="110" fill="url(#or)"/>
+    <rect x="330" y="420" width="120" height="90" fill="#2f3f2a"/>
+  </g>
+
+  <!-- Parquet -->
+  <rect y="670" width="600" height="230" fill="url(#sol)"/>
+  <rect y="670" width="600" height="230" fill="url(#lames)"/>
+
+  <!-- Lumière venant du haut -->
+  <rect width="600" height="900" fill="url(#lumiere)"/>
+</svg>
