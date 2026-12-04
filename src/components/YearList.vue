@@ -3,7 +3,7 @@ import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { years, yearsWithContent } from '../data'
 import { useMuseum } from '../composables/useMuseum'
 
-const { selectedYear, openYear } = useMuseum()
+const { selectedYear, openYear, resultats } = useMuseum()
 const listEl = ref<HTMLElement | null>(null)
 const dimmedYears = ref<Record<number, 'first' | 'second'>>({})
 
@@ -75,7 +75,10 @@ onUnmounted(() => {
       :aria-current="year === selectedYear ? 'true' : undefined"
       class="flex min-h-9 shrink-0 items-center justify-between gap-3 rounded-full px-3 text-[15px] font-semibold transition-all duration-150"
       :class="[
-        year === selectedYear ? 'bg-gold font-bold text-night' : 'text-moon hover:bg-white/10',
+        // Vert = bonne réponse, rouge = mauvaise ; sinon doré pour l'année sélectionnée
+        year === selectedYear
+          ? [resultats[year] === 'juste' ? 'bg-ok' : resultats[year] === 'faux' ? 'bg-ko' : 'bg-gold', 'font-bold text-night']
+          : [resultats[year] === 'juste' ? 'text-ok' : resultats[year] === 'faux' ? 'text-ko' : 'text-moon', 'hover:bg-white/10'],
         dimmedYears[year] === 'first' && 'brightness-75 opacity-65',
         dimmedYears[year] === 'second' && 'brightness-50 opacity-35',
       ]"

@@ -56,7 +56,7 @@ watch(shownYear, () => (quizOuvert.value = false))
       <template v-if="fromSpin && annee.questions.length">
         <!-- :key avec l'année : les réponses repartent de zéro quand on change d'année -->
         <template v-if="quizOuvert">
-          <QuestionCard v-for="(question, i) in annee.questions" :key="`${shownYear}-${i}`" :question="question" />
+          <QuestionCard v-for="(question, i) in annee.questions" :key="`${shownYear}-${i}`" :question="question" :annee="shownYear" />
         </template>
         <button
           v-else
